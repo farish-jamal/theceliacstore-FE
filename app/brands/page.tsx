@@ -35,6 +35,22 @@ const BrandsPage = () => {
     "Y",
     "Z",
   ];
+  // Tile -> working product listing. Ids are the live brand records (Mongo brands collection)
+  // holding that brand's products; /brands/<n> never existed and returned 404.
+  // GadoRite has no brand record or products in the new catalogue, so it opens all products.
+  const brandHref: Record<number, string> = {
+    1: "/products?brands=68ded2053d06ef068750834a", // Mantra Organic -> 24 Mantra
+    2: "/products?brands=68ca5a915faa85a13825999d", // Anmolpreet
+    3: "/products?brands=68def630548c45ba1ebb0fda", // Be Well -> Bewell
+    4: "/products?brands=68ca69125faa85a13825b00c", // Cornitos
+    5: "/products?brands=68ca678d5faa85a13825afeb", // Dr. Gluten -> Dr Gluten
+    6: "/products?brands=68ded13b3d06ef0687507faf", // Fidalgo
+    7: "/products", // GadoRite (not in catalogue)
+    8: "/products?brands=68ca5c405faa85a138259d12", // Mama
+    9: "/products?brands=68cbdafa81564c086e01d244", // NutraHi -> Nutra Hi
+    10: "/products?brands=68ded1a23d06ef0687508184", // Orgran
+    11: "/products?brands=68ded14d3d06ef0687508001", // Sai -> Sai Foods
+  };
   const brands = [
     {
       id: 1,
@@ -126,7 +142,7 @@ const BrandsPage = () => {
               Home
             </Link>
             <span className="mx-2">›</span>
-            <Link href="/product" className="hover:underline">
+            <Link href="/products" className="hover:underline">
               Product
             </Link>
             <span className="mx-2">›</span>
@@ -150,7 +166,7 @@ const BrandsPage = () => {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
             {brands.map((brand) => (
-              <Link href={`/brands/${brand.id}`} key={brand.id}>
+              <Link href={brandHref[brand.id] ?? "/products"} key={brand.id}>
                 <div className="flex items-center justify-center p-4 border border-gray-100 rounded-md hover:shadow-md transition-shadow h-32 relative">
                   <Image
                     src={brand.image}
